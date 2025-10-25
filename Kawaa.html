@@ -1,0 +1,1936 @@
+<!doctype html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kawaa Guesthouse - Authentic African Hospitality</title>
+  <meta name="description" content="Experience authentic African hospitality at Kawaa Guesthouse. Modern rooms, traditional cuisine, and exceptional service in Kampala, Uganda."><!-- Scripts -->
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="/_sdk/data_sdk.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+        body {
+            box-sizing: border-box;
+        }
+        
+        .hero-gradient {
+            background: linear-gradient(135deg, #FF6B35 0%, #F7931E 25%, #FFD23F 50%, #06FFA5 75%, #4ECDC4 100%);
+            position: relative;
+            overflow: hidden;
+            animation: gradientShift 8s ease-in-out infinite;
+        }
+        
+        @keyframes gradientShift {
+            0%, 100% { background: linear-gradient(135deg, #FF6B35 0%, #F7931E 25%, #FFD23F 50%, #06FFA5 75%, #4ECDC4 100%); }
+            25% { background: linear-gradient(135deg, #4ECDC4 0%, #FF6B35 25%, #F7931E 50%, #FFD23F 75%, #06FFA5 100%); }
+            50% { background: linear-gradient(135deg, #06FFA5 0%, #4ECDC4 25%, #FF6B35 50%, #F7931E 75%, #FFD23F 100%); }
+            75% { background: linear-gradient(135deg, #FFD23F 0%, #06FFA5 25%, #4ECDC4 50%, #FF6B35 75%, #F7931E 100%); }
+        }
+        
+        .room-card {
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            background: linear-gradient(145deg, #ffffff, #f8f9ff);
+            border: 1px solid rgba(255,107,53,0.15);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 8px 32px rgba(255,107,53,0.1);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .room-card:hover {
+            transform: translateY(-16px) scale(1.05);
+            box-shadow: 0 40px 80px rgba(255,107,53,0.25), 0 0 0 1px rgba(255,107,53,0.2);
+            border-color: rgba(255,107,53,0.3);
+            background: linear-gradient(145deg, #ffffff, #fff5f0);
+        }
+        
+        .room-image {
+            background: linear-gradient(135deg, #FF6B35 0%, #F7931E 30%, #FFD23F 60%, #06FFA5 100%);
+            position: relative;
+            overflow: hidden;
+            animation: roomImageShift 6s ease-in-out infinite;
+            height: 280px;
+            flex-shrink: 0;
+        }
+        
+        @keyframes roomImageShift {
+            0%, 100% { background: linear-gradient(135deg, #FF6B35 0%, #F7931E 30%, #FFD23F 60%, #06FFA5 100%); }
+            33% { background: linear-gradient(135deg, #06FFA5 0%, #4ECDC4 30%, #FF6B35 60%, #F7931E 100%); }
+            66% { background: linear-gradient(135deg, #F7931E 0%, #FFD23F 30%, #06FFA5 60%, #4ECDC4 100%); }
+        }
+        
+        .room-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+        }
+        
+        .room-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            padding: 1.5rem;
+        }
+        
+        .whatsapp-float {
+            position: fixed;
+            width: 60px;
+            height: 60px;
+            bottom: 40px;
+            right: 40px;
+            background-color: #25d366;
+            color: #FFF;
+            border-radius: 50px;
+            text-align: center;
+            font-size: 30px;
+            box-shadow: 2px 2px 3px #999;
+            z-index: 100;
+            animation: pulse 2s infinite;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        
+        .admin-access-btn {
+            animation: pulse 2s infinite;
+        }
+        
+        .admin-access-btn:hover {
+            animation: none;
+            transform: scale(1.2);
+        }
+        
+        .admin-tab {
+            transition: all 0.3s ease;
+        }
+        
+        .admin-tab.active {
+            border-color: #dc2626 !important;
+            color: #dc2626 !important;
+        }
+        
+        .admin-tab-content {
+            animation: fadeIn 0.3s ease-in-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .success-message {
+            display: none;
+            animation: slideInBounce 0.6s ease-out;
+        }
+        
+        @keyframes slideInBounce {
+            0% { opacity: 0; transform: translateY(-30px) scale(0.9); }
+            50% { transform: translateY(5px) scale(1.05); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        
+        .loading-spinner {
+            display: none;
+            width: 20px;
+            height: 20px;
+            border: 2px solid #f3f3f3;
+            border-top: 2px solid #8B4513;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .contact-notice {
+            background: linear-gradient(135deg, #e0f2fe 0%, #e3f2fd 100%);
+            border: 2px solid #0288d1;
+            border-radius: 1rem;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 12px rgba(2, 136, 209, 0.15);
+        }
+        
+        .contact-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-top: 1rem;
+        }
+        
+        .contact-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.75rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            transform: translateY(0);
+        }
+        
+        .contact-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        
+        .whatsapp-btn {
+            background: linear-gradient(135deg, #25d366, #128c7e);
+            color: white;
+        }
+        
+        .phone-btn {
+            background: linear-gradient(135deg, #2196f3, #1976d2);
+            color: white;
+        }
+        
+        .email-btn {
+            background: linear-gradient(135deg, #ff9800, #f57c00);
+            color: white;
+        }
+    </style>
+  <style>@view-transition { navigation: auto; }</style>
+ </head>
+ <body class="min-h-full bg-gradient-to-br from-pink-50 via-orange-50 to-yellow-50 relative"><!-- Floating WhatsApp Button --> <a href="https://wa.me/256754143003?text=Hello! I would like to make a booking at Kawaa Guesthouse." class="whatsapp-float" target="_blank" rel="noopener noreferrer">
+   <svg width="30" height="30" viewbox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.90-5.335 11.893-11.893A11.821 11.821 0 0020.89 3.297" />
+   </svg></a> <!-- Admin Access Button --> <button onclick="showAdminLogin()" class="admin-access-btn fixed bottom-40 right-40 w-4 h-4 bg-red-500 rounded-full z-50 hover:bg-red-600 transition-colors cursor-pointer border-2 border-white shadow-lg" title="Admin Access"> </button> <!-- Admin Login Modal -->
+  <div id="admin-login-modal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden flex items-center justify-center">
+   <div class="bg-white rounded-2xl p-8 max-w-md w-full mx-4 shadow-2xl">
+    <div class="text-center mb-6">
+     <div class="bg-red-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+      <svg class="w-8 h-8 text-red-600" fill="currentColor" viewbox="0 0 20 20"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-6-3a2 2 0 11-4 0 2 2 0 014 0zm-2 4a5 5 0 00-4.546 2.916A5.986 5.986 0 0010 16a5.986 5.986 0 004.546-2.084A5 5 0 0010 11z" clip-rule="evenodd" />
+      </svg>
+     </div>
+     <h3 class="text-2xl font-bold text-gray-800 mb-2">Admin Access</h3>
+     <p class="text-gray-600">Enter your credentials to access the management panel</p>
+    </div>
+    <form id="admin-login-form" onsubmit="handleAdminLogin(event)">
+     <div class="mb-4"><label for="admin-username" class="block text-sm font-bold text-gray-700 mb-2">Username</label> <input type="text" id="admin-username" name="username" required class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:ring-2 focus:ring-red-500 focus:border-transparent transition-all duration-300">
+     </div>
+     <div class="mb-6"><label for="admin-password" class="block text-sm font-bold text-gray-700 mb-2">Password</label> <input type="password" id="admin-password" name="password" required class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:ring-2 focus:ring-red-500 focus:border-transparent transition-all duration-300">
+     </div>
+     <div id="login-error" class="hidden bg-red-100 border border-red-300 text-red-700 px-4 py-3 rounded-xl mb-4">
+      Invalid username or password. Please try again.
+     </div>
+     <div class="flex gap-4"><button type="button" onclick="hideAdminLogin()" class="flex-1 bg-gray-300 text-gray-700 py-3 px-6 rounded-xl font-bold hover:bg-gray-400 transition-colors"> Cancel </button> <button type="submit" class="flex-1 bg-gradient-to-r from-red-600 to-red-700 text-white py-3 px-6 rounded-xl font-bold hover:from-red-700 hover:to-red-800 transition-all duration-300"> Login </button>
+     </div>
+    </form>
+   </div>
+  </div><!-- Room Add/Edit Modal -->
+  <div id="room-modal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden flex items-center justify-center">
+   <div class="bg-white rounded-2xl p-8 max-w-2xl w-full mx-4 shadow-2xl max-h-[90vh] overflow-y-auto">
+    <div class="flex justify-between items-center mb-6">
+     <h3 id="room-modal-title" class="text-2xl font-bold text-gray-800">Add New Room</h3><button onclick="hideRoomModal()" class="text-gray-500 hover:text-gray-700">
+      <svg class="w-6 h-6" fill="currentColor" viewbox="0 0 20 20"><path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd" />
+      </svg></button>
+    </div>
+    <form id="room-form" onsubmit="handleRoomSubmission(event)"><input type="hidden" id="room-edit-id" name="room-edit-id">
+     <div class="grid md:grid-cols-2 gap-6">
+      <div class="md:col-span-2"><label for="room-name" class="block text-sm font-bold text-gray-700 mb-2">Room Name</label> <input type="text" id="room-name" name="room-name" required class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all duration-300">
+      </div>
+      <div><label for="room-price" class="block text-sm font-bold text-gray-700 mb-2">Price per Night ($)</label> <input type="number" id="room-price" name="room-price" required min="1" class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all duration-300">
+      </div>
+      <div><label for="room-max-guests" class="block text-sm font-bold text-gray-700 mb-2">Max Guests</label> <input type="number" id="room-max-guests" name="room-max-guests" required min="1" max="10" class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all duration-300">
+      </div>
+      <div><label for="room-status" class="block text-sm font-bold text-gray-700 mb-2">Status</label> <select id="room-status" name="room-status" required class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all duration-300"> <option value="available">Available</option> <option value="occupied">Occupied</option> <option value="maintenance">Under Maintenance</option> </select>
+      </div>
+      <div><label for="room-image" class="block text-sm font-bold text-gray-700 mb-2">Room Image URL</label> <input type="url" id="room-image" name="room-image" placeholder="https://example.com/room-image.jpg" class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all duration-300">
+      </div>
+      <div class="md:col-span-2"><label for="room-description" class="block text-sm font-bold text-gray-700 mb-2">Description</label> <textarea id="room-description" name="room-description" rows="3" required class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all duration-300"></textarea>
+      </div>
+      <div class="md:col-span-2"><label class="block text-sm font-bold text-gray-700 mb-3">Room Features</label>
+       <div class="grid grid-cols-2 md:grid-cols-3 gap-3"><label class="flex items-center space-x-2"> <input type="checkbox" name="room-features" value="WiFi" class="rounded text-green-600"> <span class="text-sm">WiFi</span> </label> <label class="flex items-center space-x-2"> <input type="checkbox" name="room-features" value="AC" class="rounded text-green-600"> <span class="text-sm">Air Conditioning</span> </label> <label class="flex items-center space-x-2"> <input type="checkbox" name="room-features" value="TV" class="rounded text-green-600"> <span class="text-sm">TV</span> </label> <label class="flex items-center space-x-2"> <input type="checkbox" name="room-features" value="Mini Bar" class="rounded text-green-600"> <span class="text-sm">Mini Bar</span> </label> <label class="flex items-center space-x-2"> <input type="checkbox" name="room-features" value="Balcony" class="rounded text-green-600"> <span class="text-sm">Balcony</span> </label> <label class="flex items-center space-x-2"> <input type="checkbox" name="room-features" value="City View" class="rounded text-green-600"> <span class="text-sm">City View</span> </label> <label class="flex items-center space-x-2"> <input type="checkbox" name="room-features" value="Garden View" class="rounded text-green-600"> <span class="text-sm">Garden View</span> </label> <label class="flex items-center space-x-2"> <input type="checkbox" name="room-features" value="King Bed" class="rounded text-green-600"> <span class="text-sm">King Bed</span> </label> <label class="flex items-center space-x-2"> <input type="checkbox" name="room-features" value="Queen Bed" class="rounded text-green-600"> <span class="text-sm">Queen Bed</span> </label> <label class="flex items-center space-x-2"> <input type="checkbox" name="room-features" value="Double Bed" class="rounded text-green-600"> <span class="text-sm">Double Bed</span> </label> <label class="flex items-center space-x-2"> <input type="checkbox" name="room-features" value="Desk" class="rounded text-green-600"> <span class="text-sm">Work Desk</span> </label> <label class="flex items-center space-x-2"> <input type="checkbox" name="room-features" value="Coffee Maker" class="rounded text-green-600"> <span class="text-sm">Coffee Maker</span> </label>
+       </div>
+      </div>
+     </div>
+     <div class="flex gap-4 mt-8"><button type="button" onclick="hideRoomModal()" class="flex-1 bg-gray-300 text-gray-700 py-3 px-6 rounded-xl font-bold hover:bg-gray-400 transition-colors"> Cancel </button> <button type="submit" id="room-submit-btn" class="flex-1 bg-gradient-to-r from-green-600 to-green-700 text-white py-3 px-6 rounded-xl font-bold hover:from-green-700 hover:to-green-800 transition-all duration-300"> <span id="room-submit-text">Add Room</span> </button>
+     </div>
+    </form>
+   </div>
+  </div><!-- Admin Management Panel -->
+  <div id="admin-panel" class="fixed inset-0 bg-gray-100 z-40 hidden overflow-y-auto">
+   <div class="min-h-full"><!-- Admin Header -->
+    <header class="bg-gradient-to-r from-red-600 to-red-700 text-white shadow-lg">
+     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center py-4">
+       <div class="flex items-center space-x-3">
+        <div class="w-10 h-10 bg-white bg-opacity-20 rounded-xl flex items-center justify-center">
+         <svg class="w-6 h-6" fill="currentColor" viewbox="0 0 20 20"><path fill-rule="evenodd" d="M11.49 3.17c-.38-1.56-2.6-1.56-2.98 0a1.532 1.532 0 01-2.286.948c-1.372-.836-2.942.734-2.106 2.106.54.886.061 2.042-.947 2.287-1.561.379-1.561 2.6 0 2.978a1.532 1.532 0 01.947 2.287c-.836 1.372.734 2.942 2.106 2.106a1.532 1.532 0 012.287.947c.379 1.561 2.6 1.561 2.978 0a1.533 1.533 0 012.287-.947c1.372.836 2.942-.734 2.106-2.106a1.533 1.533 0 01.947-2.287c1.561-.379 1.561-2.6 0-2.978a1.532 1.532 0 01-.947-2.287c.836-1.372-.734-2.942-2.106-2.106a1.532 1.532 0 01-2.287-.947zM10 13a3 3 0 100-6 3 3 0 000 6z" clip-rule="evenodd" />
+         </svg>
+        </div>
+        <div>
+         <h1 class="text-xl font-bold">Kawaa Guesthouse - Admin Panel</h1>
+         <p class="text-red-100 text-sm">Management Dashboard</p>
+        </div>
+       </div>
+      </div>
+     </div>
+    </header><!-- Admin Navigation Tabs -->
+    <div class="bg-white shadow-sm border-b">
+     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <nav class="flex justify-between items-center">
+       <div class="flex space-x-8"><button onclick="showAdminTab('bookings')" id="tab-bookings" class="admin-tab active py-4 px-2 border-b-2 border-red-500 font-medium text-red-600"> Bookings (0) </button> <button onclick="showAdminTab('rooms')" id="tab-rooms" class="admin-tab py-4 px-2 border-b-2 border-transparent font-medium text-gray-500 hover:text-gray-700"> Room Management </button> <button onclick="showAdminTab('analytics')" id="tab-analytics" class="admin-tab py-4 px-2 border-b-2 border-transparent font-medium text-gray-500 hover:text-gray-700"> Analytics </button>
+       </div><button onclick="logoutAdmin()" class="bg-red-600 hover:bg-red-700 px-6 py-2 rounded-lg font-bold transition-all flex items-center gap-2 text-white shadow-lg hover:shadow-xl transform hover:scale-105 border-2 border-red-300">
+        <svg class="w-5 h-5" fill="currentColor" viewbox="0 0 20 20"><path fill-rule="evenodd" d="M3 3a1 1 0 00-1 1v12a1 1 0 102 0V4a1 1 0 00-1-1zm10.293 9.293a1 1 0 001.414 1.414l3-3a1 1 0 000-1.414l-3-3a1 1 0 10-1.414 1.414L14.586 9H7a1 1 0 100 2h7.586l-1.293 1.293z" clip-rule="evenodd" />
+        </svg> LOGOUT </button>
+      </nav>
+     </div>
+    </div><!-- Admin Content -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8"><!-- Bookings Tab -->
+     <div id="admin-bookings" class="admin-tab-content">
+      <div class="bg-white rounded-2xl shadow-lg p-6">
+       <div class="flex justify-between items-center mb-6">
+        <h2 class="text-2xl font-bold text-gray-800">Booking Management</h2><button onclick="loadSampleData()" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700"> Load Sample Data </button>
+       </div>
+       <div id="bookings-list" class="space-y-4">
+        <div class="text-center py-12 text-gray-500">
+         <svg class="w-16 h-16 mx-auto mb-4 text-gray-300" fill="currentColor" viewbox="0 0 20 20"><path d="M9 2a1 1 0 000 2h2a1 1 0 100-2H9z" /> <path fill-rule="evenodd" d="M4 5a2 2 0 012-2h8a2 2 0 012 2v6a2 2 0 01-2 2H6a2 2 0 01-2-2V5zm3 3a1 1 0 000 2h.01a1 1 0 100-2H7zm3 0a1 1 0 000 2h3a1 1 0 100-2h-3zm-3 4a1 1 0 100 2h.01a1 1 0 100-2H7zm3 0a1 1 0 100 2h3a1 1 0 100-2h-3z" clip-rule="evenodd" />
+         </svg>
+         <p class="text-lg font-medium">No bookings loaded</p>
+         <p class="text-sm">Click "Load Sample Data" to see demo bookings</p>
+        </div>
+       </div>
+      </div>
+     </div><!-- Rooms Tab -->
+     <div id="admin-rooms" class="admin-tab-content hidden">
+      <div class="bg-white rounded-2xl shadow-lg p-6">
+       <div class="flex justify-between items-center mb-6">
+        <h2 class="text-2xl font-bold text-gray-800">Room Management</h2><button onclick="showAddRoomModal()" class="bg-green-600 text-white px-6 py-3 rounded-lg hover:bg-green-700 font-bold flex items-center gap-2">
+         <svg class="w-5 h-5" fill="currentColor" viewbox="0 0 20 20"><path fill-rule="evenodd" d="M10 3a1 1 0 011 1v5h5a1 1 0 110 2h-5v5a1 1 0 11-2 0v-5H4a1 1 0 110-2h5V4a1 1 0 011-1z" clip-rule="evenodd" />
+         </svg> Add New Room </button>
+       </div>
+       <div id="admin-rooms-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"><!-- Rooms will be populated here -->
+       </div>
+      </div>
+     </div><!-- Analytics Tab -->
+     <div id="admin-analytics" class="admin-tab-content hidden">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+       <div class="bg-white rounded-2xl shadow-lg p-6">
+        <div class="flex items-center justify-between">
+         <div>
+          <p class="text-sm font-medium text-gray-600">Total Bookings</p>
+          <p id="total-bookings" class="text-3xl font-bold text-gray-900">0</p>
+         </div>
+         <div class="bg-blue-100 p-3 rounded-full">
+          <svg class="w-6 h-6 text-blue-600" fill="currentColor" viewbox="0 0 20 20"><path d="M9 2a1 1 0 000 2h2a1 1 0 100-2H9z" /> <path fill-rule="evenodd" d="M4 5a2 2 0 012-2h8a2 2 0 012 2v6a2 2 0 01-2 2H6a2 2 0 01-2-2V5zm3 3a1 1 0 000 2h.01a1 1 0 100-2H7zm3 0a1 1 0 000 2h3a1 1 0 100-2h-3zm-3 4a1 1 0 100 2h.01a1 1 0 100-2H7zm3 0a1 1 0 100 2h3a1 1 0 100-2h-3z" clip-rule="evenodd" />
+          </svg>
+         </div>
+        </div>
+       </div>
+       <div class="bg-white rounded-2xl shadow-lg p-6">
+        <div class="flex items-center justify-between">
+         <div>
+          <p class="text-sm font-medium text-gray-600">Available Rooms</p>
+          <p id="available-rooms" class="text-3xl font-bold text-gray-900">0</p>
+         </div>
+         <div class="bg-green-100 p-3 rounded-full">
+          <svg class="w-6 h-6 text-green-600" fill="currentColor" viewbox="0 0 20 20"><path d="M10.394 2.08a1 1 0 00-.788 0l-7 3a1 1 0 000 1.84L5.25 8.051a.999.999 0 01.356-.257l4-1.714a1 1 0 11.788 1.838L7.667 9.088l1.94.831a1 1 0 00.787 0l7-3a1 1 0 000-1.838l-7-3zM3.31 9.397L5 10.12v4.102a8.969 8.969 0 00-1.05-.174 1 1 0 01-.89-.89 11.115 11.115 0 01.25-3.762zM9.3 16.573A9.026 9.026 0 007 14.935v-3.957l1.818.78a3 3 0 002.364 0l5.508-2.361a11.026 11.026 0 01.25 3.762 1 1 0 01-.89.89 8.968 8.968 0 00-5.35 2.524 1 1 0 01-1.4 0zM6 18a1 1 0 001-1v-2.065a8.935 8.935 0 00-2-.712V17a1 1 0 001 1z" />
+          </svg>
+         </div>
+        </div>
+       </div>
+       <div class="bg-white rounded-2xl shadow-lg p-6">
+        <div class="flex items-center justify-between">
+         <div>
+          <p class="text-sm font-medium text-gray-600">Revenue</p>
+          <p id="total-revenue" class="text-3xl font-bold text-gray-900">$0</p>
+         </div>
+         <div class="bg-yellow-100 p-3 rounded-full">
+          <svg class="w-6 h-6 text-yellow-600" fill="currentColor" viewbox="0 0 20 20"><path d="M8.433 7.418c.155-.103.346-.196.567-.267v1.698a2.305 2.305 0 01-.567-.267C8.07 8.34 8 8.114 8 8c0-.114.07-.34.433-.582zM11 12.849v-1.698c.22.071.412.164.567.267.364.243.433.468.433.582 0 .114-.07.34-.433.582a2.305 2.305 0 01-.567.267z" /> <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-13a1 1 0 10-2 0v.092a4.535 4.535 0 00-1.676.662C6.602 6.234 6 7.009 6 8c0 .99.602 1.765 1.324 2.246.48.32 1.054.545 1.676.662v1.941c-.391-.127-.68-.317-.843-.504a1 1 0 10-1.51 1.31c.562.649 1.413 1.076 2.353 1.253V15a1 1 0 102 0v-.092a4.535 4.535 0 001.676-.662C13.398 13.766 14 12.991 14 12c0-.99-.602-1.765-1.324-2.246A4.535 4.535 0 0011 9.092V7.151c.391.127.68.317.843.504a1 1 0 101.511-1.31c-.563-.649-1.413-1.076-2.354-1.253V5z" clip-rule="evenodd" />
+          </svg>
+         </div>
+        </div>
+       </div>
+       <div class="bg-white rounded-2xl shadow-lg p-6">
+        <div class="flex items-center justify-between">
+         <div>
+          <p class="text-sm font-medium text-gray-600">Occupancy Rate</p>
+          <p id="occupancy-rate" class="text-3xl font-bold text-gray-900">0%</p>
+         </div>
+         <div class="bg-purple-100 p-3 rounded-full">
+          <svg class="w-6 h-6 text-purple-600" fill="currentColor" viewbox="0 0 20 20"><path fill-rule="evenodd" d="M3 3a1 1 0 000 2v8a2 2 0 002 2h2.586l-1.293 1.293a1 1 0 101.414 1.414L10 15.414l2.293 2.293a1 1 0 001.414-1.414L12.414 15H15a2 2 0 002-2V5a1 1 0 100-2H3zm11.707 4.707a1 1 0 00-1.414-1.414L10 9.586 8.707 8.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+          </svg>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div><!-- Navigation -->
+  <header class="fixed top-0 w-full z-50 bg-white bg-opacity-95 backdrop-blur-sm shadow-sm">
+   <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex justify-between items-center py-4">
+     <div class="flex items-center space-x-3">
+      <div class="w-12 h-12 bg-gradient-to-r from-orange-600 to-yellow-600 rounded-xl flex items-center justify-center">
+       <svg class="w-8 h-8 text-white" fill="currentColor" viewbox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+       </svg>
+      </div>
+      <div class="text-2xl font-bold bg-gradient-to-r from-orange-600 to-yellow-600 bg-clip-text text-transparent">
+       Kawaa Guesthouse
+      </div>
+     </div>
+     <div class="hidden md:flex items-center space-x-8"><a href="#home" class="text-gray-600 hover:text-orange-600 transition-colors font-medium" data-translate="home">Home</a> <a href="#rooms" class="text-gray-600 hover:text-orange-600 transition-colors font-medium" data-translate="rooms">Rooms</a> <a href="#restaurant" class="text-gray-600 hover:text-orange-600 transition-colors font-medium" data-translate="restaurant">Restaurant</a> <a href="#about" class="text-gray-600 hover:text-orange-600 transition-colors font-medium" data-translate="about">About</a> <a href="#contact" class="text-gray-600 hover:text-orange-600 transition-colors font-medium" data-translate="contact">Contact</a> <!-- Language Selector -->
+      <div class="relative"><select id="language-selector" onchange="changeLanguage(this.value)" class="bg-white border-2 border-gray-200 rounded-lg px-3 py-2 text-sm font-medium text-gray-700 hover:border-orange-300 focus:border-orange-500 focus:ring-2 focus:ring-orange-200 transition-all"> <option value="en">🇺🇸 English</option> <option value="ar">🇸🇦 العربية</option> <option value="ti">🇪🇷 ትግርኛ</option> </select>
+      </div>
+     </div><!-- Mobile Menu Button --> <button class="md:hidden" id="mobile-menu-btn">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+      </svg></button>
+    </div><!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden md:hidden pb-4">
+     <div class="flex flex-col space-y-2"><a href="#home" class="text-gray-600 hover:text-orange-600 transition-colors font-medium py-2" data-translate="home">Home</a> <a href="#rooms" class="text-gray-600 hover:text-orange-600 transition-colors font-medium py-2" data-translate="rooms">Rooms</a> <a href="#restaurant" class="text-gray-600 hover:text-orange-600 transition-colors font-medium py-2" data-translate="restaurant">Restaurant</a> <a href="#about" class="text-gray-600 hover:text-orange-600 transition-colors font-medium py-2" data-translate="about">About</a> <a href="#contact" class="text-gray-600 hover:text-orange-600 transition-colors font-medium py-2" data-translate="contact">Contact</a> <!-- Mobile Language Selector -->
+      <div class="pt-2 border-t border-gray-200"><select id="mobile-language-selector" onchange="changeLanguage(this.value)" class="w-full bg-white border-2 border-gray-200 rounded-lg px-3 py-2 text-sm font-medium text-gray-700"> <option value="en">🇺🇸 English</option> <option value="ar">🇸🇦 العربية</option> <option value="ti">🇪🇷 ትግርኛ</option> </select>
+      </div>
+     </div>
+    </div>
+   </nav>
+  </header>
+  <main class="pt-20"><!-- Hero Section -->
+   <section id="home" class="hero-gradient text-white py-32 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+     <div class="mb-8"><span class="inline-block bg-white bg-opacity-20 backdrop-blur-sm text-white px-6 py-3 rounded-full text-sm font-medium mb-6 border border-white border-opacity-30" data-translate="heroSubtitle">🌍 Authentic African Experience</span>
+     </div>
+     <h1 class="text-7xl font-bold mb-8 tracking-tight" data-translate="heroTitle">Welcome to Kawaa Guesthouse</h1>
+     <p class="text-2xl mb-12 max-w-4xl mx-auto leading-relaxed opacity-95" data-translate="heroDescription">Experience the warmth of African hospitality with modern comfort, traditional cuisine, and unforgettable cultural immersion</p>
+     <div class="flex flex-col sm:flex-row gap-6 justify-center items-center"><a href="#booking" class="bg-white text-orange-600 px-10 py-5 rounded-2xl font-bold text-lg transition-all duration-300 transform hover:scale-105 shadow-2xl hover:shadow-3xl inline-block" data-translate="bookYourStay">Book Your Stay</a> <a href="#rooms" class="border-2 border-white text-white hover:bg-white hover:text-orange-600 px-10 py-5 rounded-2xl font-bold text-lg transition-all duration-300 inline-block backdrop-blur-sm" data-translate="exploreRooms">Explore Rooms</a>
+     </div>
+    </div>
+   </section><!-- Rooms Section -->
+   <section id="rooms" class="py-24 bg-gradient-to-br from-indigo-50 via-white to-cyan-50 relative z-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+     <div class="text-center mb-16">
+      <h2 class="text-5xl font-bold bg-gradient-to-r from-orange-600 to-yellow-600 bg-clip-text text-transparent mb-6" data-translate="roomsTitle">Our Rooms &amp; Suites</h2>
+      <p class="text-xl text-gray-600 max-w-3xl mx-auto" data-translate="roomsDescription">Discover comfort and elegance in our thoughtfully designed accommodations</p>
+     </div>
+     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8" id="rooms-container"><!-- Rooms will be dynamically generated -->
+     </div>
+    </div>
+   </section><!-- Restaurant Section -->
+   <section id="restaurant" class="py-24 bg-gradient-to-br from-amber-50 via-orange-50 to-red-50 relative z-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+     <div class="text-center mb-16">
+      <h2 class="text-5xl font-bold bg-gradient-to-r from-orange-600 to-yellow-600 bg-clip-text text-transparent mb-6" data-translate="restaurantTitle">Traditional African Cuisine</h2>
+      <p class="text-xl text-gray-600 max-w-3xl mx-auto" data-translate="restaurantDescription">Savor authentic flavors prepared with love and traditional recipes passed down through generations</p>
+     </div>
+     <div class="grid lg:grid-cols-2 gap-16 items-center">
+      <div>
+       <h3 class="text-3xl font-bold mb-6 text-gray-800" data-translate="culinaryExperience">Culinary Experience</h3>
+       <p class="text-lg text-gray-600 mb-6 leading-relaxed" data-translate="restaurantText">Our restaurant celebrates the rich culinary heritage of Africa with dishes that tell stories of tradition, family, and community. Each meal is prepared using locally sourced ingredients and time-honored cooking methods.</p>
+       <div class="space-y-4">
+        <div class="flex items-center space-x-3">
+         <div class="w-6 h-6 bg-orange-600 rounded-full flex items-center justify-center">
+          <svg class="w-4 h-4 text-white" fill="currentColor" viewbox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+          </svg>
+         </div><span class="text-gray-700">Traditional Ethiopian and Ugandan dishes</span>
+        </div>
+        <div class="flex items-center space-x-3">
+         <div class="w-6 h-6 bg-orange-600 rounded-full flex items-center justify-center">
+          <svg class="w-4 h-4 text-white" fill="currentColor" viewbox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+          </svg>
+         </div><span class="text-gray-700">Fresh, locally sourced ingredients</span>
+        </div>
+        <div class="flex items-center space-x-3">
+         <div class="w-6 h-6 bg-orange-600 rounded-full flex items-center justify-center">
+          <svg class="w-4 h-4 text-white" fill="currentColor" viewbox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+          </svg>
+         </div><span class="text-gray-700">Vegetarian and dietary options available</span>
+        </div>
+        <div class="flex items-center space-x-3">
+         <div class="w-6 h-6 bg-orange-600 rounded-full flex items-center justify-center">
+          <svg class="w-4 h-4 text-white" fill="currentColor" viewbox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+          </svg>
+         </div><span class="text-gray-700">Cultural dining experiences</span>
+        </div>
+       </div>
+      </div>
+      <div class="bg-gradient-to-br from-orange-400 to-red-500 rounded-3xl p-12 text-white">
+       <div class="text-center">
+        <svg class="w-24 h-24 mx-auto mb-8 opacity-90" fill="currentColor" viewbox="0 0 24 24"><path d="M8.1 13.34l2.83-2.83L3.91 3.5c-1.56 1.56-1.56 4.09 0 5.66l4.19 4.18zm6.78-1.81c1.53.71 3.68.21 5.27-1.38 1.91-1.91 2.28-4.65.81-6.12-1.46-1.46-4.20-1.10-6.12.81-1.59 1.59-2.09 3.74-1.38 5.27L3.7 19.87l1.41 1.41L12 14.41l6.88 6.88 1.41-1.41L13.41 13l1.47-1.47z" />
+        </svg>
+        <h3 class="text-3xl font-bold mb-6" data-translate="signatureDishes">Signature Dishes</h3>
+        <p class="text-xl leading-relaxed mb-8" data-translate="signatureText">Experience injera with traditional stews, grilled tilapia, matoke, and our famous African coffee ceremony - a journey through authentic flavors.</p>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- About Section -->
+   <section id="about" class="py-24 bg-gradient-to-br from-emerald-50 via-teal-50 to-cyan-50 relative z-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+     <div class="text-center mb-16">
+      <h2 class="text-5xl font-bold bg-gradient-to-r from-orange-600 to-yellow-600 bg-clip-text text-transparent mb-6" data-translate="aboutTitle">About Kawaa Guesthouse</h2>
+     </div>
+     <div class="grid lg:grid-cols-2 gap-16 items-center">
+      <div>
+       <h3 class="text-3xl font-bold mb-6 text-gray-800" data-translate="ourStory">Our Story</h3>
+       <p class="text-lg text-gray-600 mb-6 leading-relaxed" data-translate="aboutText1">Kawaa Guesthouse was born from a vision to create an authentic African hospitality experience that honors our rich cultural heritage while providing modern comfort and luxury. Our guesthouse serves as a bridge between traditional African values and contemporary hospitality standards.</p>
+       <p class="text-lg text-gray-600 mb-8 leading-relaxed" data-translate="aboutText2">Every corner of our guesthouse tells a story - from the handcrafted decorations made by local artisans to the traditional recipes served in our restaurant. We believe in sustainable tourism that benefits our local community and preserves our cultural traditions for future generations.</p>
+      </div>
+      <div class="bg-gradient-to-br from-orange-400 to-yellow-500 rounded-3xl p-12 text-white">
+       <div class="text-center">
+        <svg class="w-24 h-24 mx-auto mb-8 opacity-90" fill="currentColor" viewbox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+        </svg>
+        <h3 class="text-3xl font-bold mb-6" data-translate="ourMission">Our Mission</h3>
+        <p class="text-xl leading-relaxed mb-8" data-translate="missionText">To provide an unforgettable African hospitality experience that celebrates our heritage, supports our community, and creates lasting memories for our guests from around the world.</p>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Booking Section -->
+   <section id="booking" class="py-24 bg-gradient-to-br from-violet-50 via-purple-50 to-fuchsia-50 relative z-10">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+     <h2 class="text-5xl font-bold text-center bg-gradient-to-r from-orange-600 to-yellow-600 bg-clip-text text-transparent mb-16" data-translate="bookingTitle">Reserve Your Stay</h2><!-- Contact Notice -->
+     <div class="contact-notice">
+      <div class="flex items-start space-x-4">
+       <div class="bg-blue-100 p-3 rounded-full flex-shrink-0">
+        <svg class="w-6 h-6 text-blue-600" fill="currentColor" viewbox="0 0 20 20"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd" />
+        </svg>
+       </div>
+       <div class="flex-1">
+        <h3 class="text-lg font-bold text-blue-800 mb-2" data-translate="bookingProcess">📋 Booking Process</h3>
+        <p class="text-blue-700 mb-3" data-translate="bookingNotice">Your booking request will be saved to our system. For immediate confirmation and to discuss special arrangements, please contact us directly using the buttons below.</p>
+        <div class="contact-buttons"><a href="https://wa.me/256754143003?text=Hello! I would like to make a booking at Kawaa Guesthouse." class="contact-btn whatsapp-btn" target="_blank" rel="noopener noreferrer">
+          <svg class="w-5 h-5" fill="currentColor" viewbox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.90-5.335 11.893-11.893A11.821 11.821 0 0020.89 3.297" />
+          </svg><span data-translate="whatsapp">WhatsApp</span> </a> <a href="tel:+256754143003" class="contact-btn phone-btn">
+          <svg class="w-5 h-5" fill="currentColor" viewbox="0 0 20 20"><path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z" />
+          </svg><span data-translate="callNow">Call Now</span> </a> <a href="mailto:Kawaaguesthouse2@gmail.com?subject=Booking Inquiry - Kawaa Guesthouse&amp;body=Hello, I would like to make a booking at Kawaa Guesthouse." class="contact-btn email-btn">
+          <svg class="w-5 h-5" fill="currentColor" viewbox="0 0 20 20"><path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z" /> <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z" />
+          </svg><span data-translate="emailUs">Email Us</span> </a>
+        </div>
+       </div>
+      </div>
+     </div><!-- Success Message -->
+     <div id="success-message" class="success-message bg-gradient-to-r from-green-100 to-emerald-100 border border-green-300 text-green-800 px-6 py-4 rounded-2xl mb-8">
+      <div class="flex items-center mb-4">
+       <svg class="w-6 h-6 mr-3" fill="currentColor" viewbox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+       </svg><span class="font-semibold">✅ Booking request saved successfully!</span>
+      </div>
+      <p class="text-green-700 mb-4">Your booking details have been recorded. For immediate confirmation and to finalize your reservation, please contact us directly:</p>
+      <div class="contact-buttons"><a href="https://wa.me/256754143003?text=Hello! I would like to confirm my booking at Kawaa Guesthouse." class="contact-btn whatsapp-btn" target="_blank" rel="noopener noreferrer">
+        <svg class="w-5 h-5" fill="currentColor" viewbox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.90-5.335 11.893-11.893A11.821 11.821 0 0020.89 3.297" />
+        </svg><span>Confirm via WhatsApp</span> </a> <a href="tel:+256754143003" class="contact-btn phone-btn">
+        <svg class="w-5 h-5" fill="currentColor" viewbox="0 0 20 20"><path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z" />
+        </svg><span>Call to Confirm</span> </a>
+      </div>
+     </div>
+     <div class="bg-white rounded-3xl p-10 shadow-2xl">
+      <form id="booking-form" onsubmit="handleBookingSubmission(event)">
+       <div class="grid md:grid-cols-2 gap-8"><!-- Guest Information -->
+        <div><label for="guest-name" class="block text-sm font-bold text-gray-700 mb-3" data-translate="fullName">Full Name</label> <input type="text" id="guest-name" name="guest-name" required class="w-full px-6 py-4 border-2 border-gray-200 rounded-xl focus:ring-2 focus:ring-orange-500 focus:border-transparent transition-all duration-300">
+        </div>
+        <div><label for="email" class="block text-sm font-bold text-gray-700 mb-3" data-translate="emailAddress">Email Address</label> <input type="email" id="email" name="email" required class="w-full px-6 py-4 border-2 border-gray-200 rounded-xl focus:ring-2 focus:ring-orange-500 focus:border-transparent transition-all duration-300">
+        </div>
+        <div><label for="phone" class="block text-sm font-bold text-gray-700 mb-3" data-translate="phoneNumber">Phone Number</label> <input type="tel" id="phone" name="phone" required class="w-full px-6 py-4 border-2 border-gray-200 rounded-xl focus:ring-2 focus:ring-orange-500 focus:border-transparent transition-all duration-300">
+        </div>
+        <div><label for="room-select" class="block text-sm font-bold text-gray-700 mb-3" data-translate="selectRoom">Select Room</label> <select id="room-select" name="room-select" required onchange="updateTotalPrice()" class="w-full px-6 py-4 border-2 border-gray-200 rounded-xl focus:ring-2 focus:ring-orange-500 focus:border-transparent transition-all duration-300"> <option value="" data-translate="chooseRoom">Choose Your Room</option> </select>
+        </div>
+        <div><label for="check-in" class="block text-sm font-bold text-gray-700 mb-3" data-translate="checkinDate">Check-in Date</label> <input type="date" id="check-in" name="check-in" required onchange="updateTotalPrice()" class="w-full px-6 py-4 border-2 border-gray-200 rounded-xl focus:ring-2 focus:ring-orange-500 focus:border-transparent transition-all duration-300">
+        </div>
+        <div><label for="check-out" class="block text-sm font-bold text-gray-700 mb-3" data-translate="checkoutDate">Check-out Date</label> <input type="date" id="check-out" name="check-out" required onchange="updateTotalPrice()" class="w-full px-6 py-4 border-2 border-gray-200 rounded-xl focus:ring-2 focus:ring-orange-500 focus:border-transparent transition-all duration-300">
+        </div>
+        <div><label for="guests" class="block text-sm font-bold text-gray-700 mb-3" data-translate="numberOfGuests">Number of Guests</label> <select id="guests" name="guests" required class="w-full px-6 py-4 border-2 border-gray-200 rounded-xl focus:ring-2 focus:ring-orange-500 focus:border-transparent transition-all duration-300"> <option value="" data-translate="selectGuests">Select Guests</option> <option value="1">1 Guest</option> <option value="2">2 Guests</option> <option value="3">3 Guests</option> <option value="4">4 Guests</option> <option value="5">5+ Guests</option> </select>
+        </div>
+        <div><label class="block text-sm font-bold text-gray-700 mb-3" data-translate="totalPrice">Total Price</label>
+         <div id="total-price" class="text-4xl font-bold bg-gradient-to-r from-orange-600 to-yellow-600 bg-clip-text text-transparent py-4">
+          $0
+         </div>
+        </div>
+       </div>
+       <div class="mt-8"><label for="special-requests" class="block text-sm font-bold text-gray-700 mb-3" data-translate="specialRequests">Special Requests</label> <textarea id="special-requests" name="special-requests" rows="4" data-translate-placeholder="specialRequestsPlaceholder" placeholder="Any special requests, dietary requirements, or preferences..." class="w-full px-6 py-4 border-2 border-gray-200 rounded-xl focus:ring-2 focus:ring-orange-500 focus:border-transparent transition-all duration-300"></textarea>
+       </div>
+       <div class="mt-10"><button type="submit" id="submit-btn" class="w-full bg-gradient-to-r from-orange-600 to-yellow-600 text-white py-5 px-8 rounded-2xl font-bold text-lg hover:from-orange-700 hover:to-yellow-700 transition-all duration-300 flex items-center justify-center shadow-xl hover:shadow-2xl transform hover:scale-105"> <span id="submit-text" data-translate="saveBookingRequest">Save Booking Request</span>
+         <div class="loading-spinner ml-3" id="loading-spinner"></div></button>
+       </div>
+      </form>
+     </div>
+    </div>
+   </section><!-- Contact Section -->
+   <section id="contact" class="py-24 bg-gradient-to-br from-gray-900 to-orange-900 text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+     <h2 class="text-5xl font-bold text-center mb-16" data-translate="contactTitle">Contact Us</h2>
+     <div class="grid lg:grid-cols-2 gap-16"><!-- Contact Information -->
+      <div>
+       <h3 class="text-3xl font-bold mb-8" data-translate="getInTouch">Get In Touch</h3>
+       <div class="space-y-6">
+        <div class="flex items-center space-x-4">
+         <div class="bg-gradient-to-br from-orange-600 to-yellow-600 w-12 h-12 rounded-xl flex items-center justify-center">
+          <svg class="w-6 h-6" fill="currentColor" viewbox="0 0 20 20"><path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z" />
+          </svg>
+         </div>
+         <div>
+          <h4 class="font-bold text-lg" data-translate="phone">Phone</h4>
+          <p class="text-gray-300">+256754143003</p>
+         </div>
+        </div>
+        <div class="flex items-center space-x-4">
+         <div class="bg-gradient-to-br from-orange-600 to-yellow-600 w-12 h-12 rounded-xl flex items-center justify-center">
+          <svg class="w-6 h-6" fill="currentColor" viewbox="0 0 20 20"><path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z" /> <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z" />
+          </svg>
+         </div>
+         <div>
+          <h4 class="font-bold text-lg" data-translate="email">Email</h4>
+          <p class="text-gray-300">Kawaaguesthouse2@gmail.com</p>
+         </div>
+        </div>
+        <div class="flex items-center space-x-4">
+         <div class="bg-gradient-to-br from-orange-600 to-yellow-600 w-12 h-12 rounded-xl flex items-center justify-center">
+          <svg class="w-6 h-6" fill="currentColor" viewbox="0 0 20 20"><path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd" />
+          </svg>
+         </div>
+         <div>
+          <h4 class="font-bold text-lg" data-translate="address">Address</h4>
+          <p class="text-gray-300">GGS PLAZA, Gaba Road<br>
+           Kampala, Uganda</p>
+         </div>
+        </div>
+       </div>
+      </div><!-- Location Information -->
+      <div>
+       <h3 class="text-3xl font-bold mb-8" data-translate="findUs">Find Us</h3>
+       <div class="bg-gradient-to-br from-orange-50 to-yellow-50 rounded-2xl p-8 shadow-xl border border-orange-200">
+        <div class="text-center mb-8">
+         <div class="bg-orange-600 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6">
+          <svg class="w-10 h-10 text-white" fill="currentColor" viewbox="0 0 20 20"><path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd" />
+          </svg>
+         </div>
+         <h4 class="text-2xl font-bold text-gray-800 mb-4" data-translate="location">Kawaa Guesthouse Location</h4>
+         <div class="bg-white rounded-xl p-6 shadow-inner border border-orange-100">
+          <p class="text-xl font-semibold text-gray-800 mb-2">GGS PLAZA, Gaba Road</p>
+          <p class="text-lg text-gray-600 mb-4">Kampala, Uganda</p>
+         </div>
+        </div>
+        <div class="space-y-4">
+         <h5 class="text-lg font-bold text-gray-800 text-center mb-6" data-translate="getDirections">Get Directions</h5>
+         <div class="grid md:grid-cols-2 gap-4"><a href="https://maps.app.goo.gl/UMnaeDy8JPebMvcK9" target="_blank" rel="noopener noreferrer" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-4 rounded-xl font-bold transition-all duration-300 flex items-center justify-center gap-3 transform hover:scale-105 shadow-lg">
+           <svg class="w-6 h-6" fill="currentColor" viewbox="0 0 20 20"><path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd" />
+           </svg>
+           <div class="text-left">
+            <div class="font-bold" data-translate="googleMaps">
+             Google Maps
+            </div>
+            <div class="text-sm opacity-90" data-translate="preciseDirections">
+             Get precise directions
+            </div>
+           </div></a> <a href="https://www.openstreetmap.org/search?query=Kawaa%20Guest%20House%20Kampala" target="_blank" rel="noopener noreferrer" class="bg-green-600 hover:bg-green-700 text-white px-6 py-4 rounded-xl font-bold transition-all duration-300 flex items-center justify-center gap-3 transform hover:scale-105 shadow-lg">
+           <svg class="w-6 h-6" fill="currentColor" viewbox="0 0 20 20"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+           </svg>
+           <div class="text-left">
+            <div class="font-bold" data-translate="openStreetMap">
+             OpenStreetMap
+            </div>
+            <div class="text-sm opacity-90" data-translate="alternativeMap">
+             Alternative map view
+            </div>
+           </div></a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section>
+  </main><!-- Footer -->
+  <footer class="bg-black text-white py-12">
+   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center">
+     <p>© 2024 Kawaa Guesthouse. All rights reserved. | Designed for authentic African hospitality</p>
+    </div>
+   </div>
+  </footer>
+  <script>
+        // Global variables
+        let adminBookings = [];
+        let isAdminLoggedIn = false;
+        let currentLanguage = 'en';
+        let dataSdkInitialized = false;
+        
+        // Language translations
+        const translations = {
+            en: {
+                // Navigation
+                home: "Home",
+                rooms: "Rooms",
+                restaurant: "Restaurant",
+                about: "About",
+                contact: "Contact",
+                
+                // Hero Section
+                heroSubtitle: "🌍 Authentic African Experience",
+                heroTitle: "Welcome to Kawaa Guesthouse",
+                heroDescription: "Experience the warmth of African hospitality with modern comfort, traditional cuisine, and unforgettable cultural immersion",
+                bookYourStay: "Book Your Stay",
+                exploreRooms: "Explore Rooms",
+                
+                // Rooms Section
+                roomsTitle: "Our Rooms & Suites",
+                roomsDescription: "Discover comfort and elegance in our thoughtfully designed accommodations",
+                bookNow: "Book Now",
+                notAvailable: "Not Available",
+                maxGuests: "Max guests",
+                features: "Features",
+                
+                // Restaurant Section
+                restaurantTitle: "Traditional African Cuisine",
+                restaurantDescription: "Savor authentic flavors prepared with love and traditional recipes passed down through generations",
+                culinaryExperience: "Culinary Experience",
+                restaurantText: "Our restaurant celebrates the rich culinary heritage of Africa with dishes that tell stories of tradition, family, and community. Each meal is prepared using locally sourced ingredients and time-honored cooking methods.",
+                signatureDishes: "Signature Dishes",
+                signatureText: "Experience injera with traditional stews, grilled tilapia, matoke, and our famous African coffee ceremony - a journey through authentic flavors.",
+                
+                // About Section
+                aboutTitle: "About Kawaa Guesthouse",
+                ourStory: "Our Story",
+                aboutText1: "Kawaa Guesthouse was born from a vision to create an authentic African hospitality experience that honors our rich cultural heritage while providing modern comfort and luxury. Our guesthouse serves as a bridge between traditional African values and contemporary hospitality standards.",
+                aboutText2: "Every corner of our guesthouse tells a story - from the handcrafted decorations made by local artisans to the traditional recipes served in our restaurant. We believe in sustainable tourism that benefits our local community and preserves our cultural traditions for future generations.",
+                ourMission: "Our Mission",
+                missionText: "To provide an unforgettable African hospitality experience that celebrates our heritage, supports our community, and creates lasting memories for our guests from around the world.",
+                
+                // Booking Section
+                bookingTitle: "Reserve Your Stay",
+                bookingProcess: "📋 Booking Process",
+                bookingNotice: "Your booking request will be saved to our system. For immediate confirmation and to discuss special arrangements, please contact us directly using the buttons below.",
+                whatsapp: "WhatsApp",
+                callNow: "Call Now",
+                emailUs: "Email Us",
+                
+                // Form Labels
+                fullName: "Full Name",
+                emailAddress: "Email Address",
+                phoneNumber: "Phone Number",
+                selectRoom: "Select Room",
+                chooseRoom: "Choose Your Room",
+                checkinDate: "Check-in Date",
+                checkoutDate: "Check-out Date",
+                numberOfGuests: "Number of Guests",
+                selectGuests: "Select Guests",
+                totalPrice: "Total Price",
+                specialRequests: "Special Requests",
+                specialRequestsPlaceholder: "Any special requests, dietary requirements, or preferences...",
+                saveBookingRequest: "Save Booking Request",
+                
+                // Contact Section
+                contactTitle: "Contact Us",
+                getInTouch: "Get In Touch",
+                phone: "Phone",
+                email: "Email",
+                address: "Address",
+                findUs: "Find Us",
+                location: "Kawaa Guesthouse Location",
+                getDirections: "Get Directions",
+                googleMaps: "Google Maps",
+                preciseDirections: "Get precise directions",
+                openStreetMap: "OpenStreetMap",
+                alternativeMap: "Alternative map view"
+            },
+            
+            ar: {
+                // Navigation
+                home: "الرئيسية",
+                rooms: "الغرف",
+                restaurant: "المطعم",
+                about: "حولنا",
+                contact: "اتصل بنا",
+                
+                // Hero Section
+                heroSubtitle: "🌍 تجربة أفريقية أصيلة",
+                heroTitle: "مرحباً بكم في بيت ضيافة كاوا",
+                heroDescription: "اختبروا دفء الضيافة الأفريقية مع الراحة العصرية والمأكولات التقليدية والانغماس الثقافي الذي لا يُنسى",
+                bookYourStay: "احجز إقامتك",
+                exploreRooms: "استكشف الغرف",
+                
+                // Rooms Section
+                roomsTitle: "غرفنا وأجنحتنا",
+                roomsDescription: "اكتشف الراحة والأناقة في أماكن الإقامة المصممة بعناية",
+                bookNow: "احجز الآن",
+                notAvailable: "غير متاح",
+                maxGuests: "الحد الأقصى للضيوف",
+                features: "المميزات",
+                
+                // Restaurant Section
+                restaurantTitle: "المأكولات الأفريقية التقليدية",
+                restaurantDescription: "تذوقوا النكهات الأصيلة المحضرة بحب والوصفات التقليدية المتوارثة عبر الأجيال",
+                culinaryExperience: "التجربة الطهوية",
+                restaurantText: "يحتفل مطعمنا بالتراث الطهوي الغني لأفريقيا مع أطباق تحكي قصص التقاليد والعائلة والمجتمع. يتم إعداد كل وجبة باستخدام مكونات محلية المصدر وطرق طبخ تقليدية عريقة.",
+                signatureDishes: "الأطباق المميزة",
+                signatureText: "اختبروا الإنجيرا مع الطبخات التقليدية، والبلطي المشوي، والماتوكي، وحفل القهوة الأفريقية الشهير - رحلة عبر النكهات الأصيلة.",
+                
+                // About Section
+                aboutTitle: "حول بيت ضيافة كاوا",
+                ourStory: "قصتنا",
+                aboutText1: "وُلد بيت ضيافة كاوا من رؤية لخلق تجربة ضيافة أفريقية أصيلة تكرم تراثنا الثقافي الغني مع توفير الراحة والفخامة العصرية. يعمل بيت الضيافة كجسر بين القيم الأفريقية التقليدية ومعايير الضيافة المعاصرة.",
+                aboutText2: "كل زاوية في بيت الضيافة تحكي قصة - من الديكورات المصنوعة يدوياً من قبل الحرفيين المحليين إلى الوصفات التقليدية المقدمة في مطعمنا. نؤمن بالسياحة المستدامة التي تفيد مجتمعنا المحلي وتحافظ على تقاليدنا الثقافية للأجيال القادمة.",
+                ourMission: "مهمتنا",
+                missionText: "تقديم تجربة ضيافة أفريقية لا تُنسى تحتفل بتراثنا وتدعم مجتمعنا وتخلق ذكريات دائمة لضيوفنا من جميع أنحاء العالم.",
+                
+                // Booking Section
+                bookingTitle: "احجز إقامتك",
+                bookingProcess: "📋 عملية الحجز",
+                bookingNotice: "سيتم حفظ طلب الحجز في نظامنا. للتأكيد الفوري ومناقشة الترتيبات الخاصة، يرجى التواصل معنا مباشرة باستخدام الأزرار أدناه.",
+                whatsapp: "واتساب",
+                callNow: "اتصل الآن",
+                emailUs: "راسلنا",
+                
+                // Form Labels
+                fullName: "الاسم الكامل",
+                emailAddress: "عنوان البريد الإلكتروني",
+                phoneNumber: "رقم الهاتف",
+                selectRoom: "اختر الغرفة",
+                chooseRoom: "اختر غرفتك",
+                checkinDate: "تاريخ الوصول",
+                checkoutDate: "تاريخ المغادرة",
+                numberOfGuests: "عدد الضيوف",
+                selectGuests: "اختر الضيوف",
+                totalPrice: "السعر الإجمالي",
+                specialRequests: "طلبات خاصة",
+                specialRequestsPlaceholder: "أي طلبات خاصة أو متطلبات غذائية أو تفضيلات...",
+                saveBookingRequest: "حفظ طلب الحجز",
+                
+                // Contact Section
+                contactTitle: "اتصل بنا",
+                getInTouch: "تواصل معنا",
+                phone: "الهاتف",
+                email: "البريد الإلكتروني",
+                address: "العنوان",
+                findUs: "اعثر علينا",
+                location: "موقع بيت ضيافة كاوا",
+                getDirections: "احصل على الاتجاهات",
+                googleMaps: "خرائط جوجل",
+                preciseDirections: "احصل على اتجاهات دقيقة",
+                openStreetMap: "خريطة الشارع المفتوح",
+                alternativeMap: "عرض خريطة بديل"
+            },
+            
+            ti: {
+                // Navigation
+                home: "ቤት",
+                rooms: "ክፍልታት",
+                restaurant: "ቤት መግቢ",
+                about: "ብዛዕባና",
+                contact: "ርክብ",
+                
+                // Hero Section
+                heroSubtitle: "🌍 ናይ ሓቂ ኣፍሪቃዊ ተመኩሮ",
+                heroTitle: "ናብ ካዋ ገስት ሃውስ እንቋዕ ብደሓን መጻእኩም",
+                heroDescription: "ናይ ኣፍሪቃ ምሕዝነት ውዑይነት ምስ ዘመናዊ ምቾት፣ ባህላዊ መግቢ፣ ከምኡ'ውን ዘይረሳዕ ባህላዊ ምትሕውዋስ ተመኩሩ",
+                bookYourStay: "ነባርነትኩም ተዓዘቡ",
+                exploreRooms: "ክፍልታት ርአዩ",
+                
+                // Rooms Section
+                roomsTitle: "ክፍልታትናን ስዊትታትናን",
+                roomsDescription: "ብሓሳብ ዝተዳለዉ መንበሪ ቦታታት ምቾትን ጽባቐን ርኸቡ",
+                bookNow: "ሕጂ ተዓዘቡ",
+                notAvailable: "ኣይርከብን",
+                maxGuests: "ዝለዓለ ደቂሳ",
+                features: "ባህርያት",
+                
+                // Restaurant Section
+                restaurantTitle: "ባህላዊ ኣፍሪቃዊ መግቢ",
+                restaurantDescription: "ብፍቕሪ ዝተዳለወን ብወለዶታት ዝተመሓላለፈን ባህላዊ ኣሰራርሓን ናይ ሓቂ ጣዕሚ ምቅምሱ",
+                culinaryExperience: "ናይ መግቢ ተመኩሮ",
+                restaurantText: "ቤት መግብና ንሃብታም ናይ ኣፍሪቃ ባህሊ መግቢ ይኽብር፣ ናይ ባህሊ፣ ስድራቤትን ሕብረተሰብን ታሪኽ ዝዛረባ መግቢ። ነፍሲ ወከፍ መግቢ ብከባቢ ዝርከብ ንጥረ ነገራትን ብዘመን ዝተሰነየ ኣሰራርሓ ምብሳልን ይዳለው።",
+                signatureDishes: "ፍሉይ መግቢ",
+                signatureText: "እንጀራ ምስ ባህላዊ ወጥ፣ ዝተጠበሰ ቲላፒያ፣ ማቶኬ፣ ከምኡ'ውን ፍሉጥ ኣፍሪቃዊ ቡን ሰርሞኒ ተመኩሩ - ብናይ ሓቂ ጣዕሚ ጉዕዞ።",
+                
+                // About Section
+                aboutTitle: "ብዛዕባ ካዋ ገስት ሃውስ",
+                ourStory: "ታሪኽና",
+                aboutText1: "ካዋ ገስት ሃውስ ካብ ሓንቲ ራእይ ተወሊዱ፣ ሃብታም ባህላዊ ውርሻትና እናኸበረ ዘመናዊ ምቾትን ቅንዕናን ዝህብ ናይ ሓቂ ኣፍሪቃዊ ምሕዝነት ተመኩሮ ንምፍጣር። ገስት ሃውስና ኣብ መንጎ ባህላዊ ኣፍሪቃዊ ክብርታትን ዘመናዊ ናይ ምሕዝነት ደረጃታትን ድልድል ኮይኑ ይሰርሕ።",
+                aboutText2: "ነፍሲ ወከፍ ኩርናዕ ናይ ገስት ሃውስና ታሪኽ ይዛረብ - ካብ ብከባቢ ዝርከቡ ጥበበኛታት ዝተሰርሐ ኢድ-ስራሓት ክሳብ ኣብ ቤት መግብና ዝቐርብ ባህላዊ ኣሰራርሓ። ንከባቢና ሕብረተሰብ ዝጠቅምን ንባህላዊ ወግዓዊ ኣሰራርሓና ንመጻኢ ወለዶ ዝዕቅብን ዘላቒ ቱሪዝም ንኣምን።",
+                ourMission: "ተልእኮና",
+                missionText: "ውርሻትና ዝኽብር፣ ሕብረተሰብና ዝድግፍ፣ ከምኡ'ውን ካብ መላእ ዓለም ንዝመጹ ደቂሳና ዘይረሳዕ ዝኽሪ ዝፈጥር ዘይረሳዕ ኣፍሪቃዊ ምሕዝነት ተመኩሮ ምሃብ።",
+                
+                // Booking Section
+                bookingTitle: "ነባርነትኩም ተዓዘቡ",
+                bookingProcess: "📋 ናይ ምትዕዝዛብ ኣሰራርሓ",
+                bookingNotice: "ናይ ምትዕዝዛብ ሕቶኹም ኣብ ስርዓትና ክዕቀብ እዩ። ንቅጽበታዊ ምርግጋጽን ፍሉይ ዝርርባት ንምዝታይን፣ ብቐጥታ ብታሕተዋይ ቁልፊታት ርኸቡና።",
+                whatsapp: "ዋትስኣፕ",
+                callNow: "ሕጂ ደውሉ",
+                emailUs: "ኢመይል ላኸቡልና",
+                
+                // Form Labels
+                fullName: "ምሉእ ስም",
+                emailAddress: "ናይ ኢመይል ኣድራሻ",
+                phoneNumber: "ናይ ተለፎን ቁጽሪ",
+                selectRoom: "ክፍሊ ምረጹ",
+                chooseRoom: "ክፍልኹም ምረጹ",
+                checkinDate: "ናይ መእተዊ ዕለት",
+                checkoutDate: "ናይ ወጻኢ ዕለት",
+                numberOfGuests: "ቁጽሪ ደቂሳ",
+                selectGuests: "ደቂሳ ምረጹ",
+                totalPrice: "ጠቅላላ ዋጋ",
+                specialRequests: "ፍሉይ ሕቶታት",
+                specialRequestsPlaceholder: "ዝኾነ ፍሉይ ሕቶታት፣ ናይ መግቢ ጠለባት፣ ወይ ምርጫታት...",
+                saveBookingRequest: "ናይ ምትዕዝዛብ ሕቶ ዕቀቡ",
+                
+                // Contact Section
+                contactTitle: "ርኸቡና",
+                getInTouch: "ተራኸቡ",
+                phone: "ተለፎን",
+                email: "ኢመይል",
+                address: "ኣድራሻ",
+                findUs: "ርኸቡና",
+                location: "ናይ ካዋ ገስት ሃውስ ቦታ",
+                getDirections: "መምርሒታት ረኽቡ",
+                googleMaps: "ጉግል ካርታ",
+                preciseDirections: "ልክዕ መምርሒታት ረኽቡ",
+                openStreetMap: "ክፉት ጎደና ካርታ",
+                alternativeMap: "ኣማራጺ ካርታ ርእይቶ"
+            }
+        };
+
+        function changeLanguage(lang) {
+            currentLanguage = lang;
+            
+            // Update both selectors
+            document.getElementById('language-selector').value = lang;
+            document.getElementById('mobile-language-selector').value = lang;
+            
+            // Apply translations
+            const t = translations[lang];
+            
+            // Update all elements with data-translate attribute
+            document.querySelectorAll('[data-translate]').forEach(element => {
+                const key = element.getAttribute('data-translate');
+                if (t[key]) {
+                    element.textContent = t[key];
+                }
+            });
+            
+            // Update placeholder text
+            document.querySelectorAll('[data-translate-placeholder]').forEach(element => {
+                const key = element.getAttribute('data-translate-placeholder');
+                if (t[key]) {
+                    element.placeholder = t[key];
+                }
+            });
+            
+            // Apply RTL for Arabic
+            if (lang === 'ar') {
+                document.documentElement.setAttribute('dir', 'rtl');
+                document.body.style.fontFamily = 'Arial, sans-serif';
+            } else {
+                document.documentElement.setAttribute('dir', 'ltr');
+                document.body.style.fontFamily = '';
+            }
+            
+            // Update room cards with translated text
+            generateRoomCards();
+        }
+        
+        // Sample data
+        let sampleBookings = [
+            {
+                id: 'booking-001',
+                __backendId: 'booking-001',
+                type: 'booking',
+                guest_name: 'John Smith',
+                email: 'john.smith@email.com',
+                phone: '+1-555-0123',
+                room_id: 'tribal-suite-001',
+                room_name: 'Tribal Executive Suite',
+                check_in: '2024-01-15',
+                check_out: '2024-01-18',
+                guests: 2,
+                total_price: '450',
+                status: 'confirmed',
+                booking_date: '2024-01-10T10:30:00Z'
+            },
+            {
+                id: 'booking-002',
+                __backendId: 'booking-002',
+                type: 'booking',
+                guest_name: 'Sarah Johnson',
+                email: 'sarah.j@email.com',
+                phone: '+1-555-0456',
+                room_id: 'deluxe-room-004',
+                room_name: 'Deluxe Comfort Room',
+                check_in: '2024-01-20',
+                check_out: '2024-01-23',
+                guests: 3,
+                total_price: '600',
+                status: 'confirmed',
+                booking_date: '2024-01-12T14:15:00Z'
+            }
+        ];
+
+        let sampleRooms = [
+            {
+                id: 'tribal-suite-001',
+                name: 'Tribal Executive Suite',
+                price: 150,
+                maxGuests: 3,
+                status: 'available',
+                features: ['City View', 'King Bed', 'AC', 'WiFi', 'Balcony', 'Mini Bar'],
+                description: 'Luxurious suite with traditional African decor and modern amenities',
+                imageUrl: 'https://images.unsplash.com/photo-1566665797739-1674de7a421a?ixlib=rb-4.0.3&auto=format&fit=crop&w=1974&q=80'
+            },
+            {
+                id: 'safari-room-002',
+                name: 'Safari Adventure Room',
+                price: 120,
+                maxGuests: 2,
+                status: 'available',
+                features: ['Garden View', 'Queen Bed', 'AC', 'WiFi', 'Desk', 'Coffee Maker'],
+                description: 'Comfortable room inspired by African safari adventures',
+                imageUrl: 'https://images.unsplash.com/photo-1578683010236-d716f9a3f461?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80'
+            },
+            {
+                id: 'heritage-room-003',
+                name: 'Heritage Standard Room',
+                price: 85,
+                maxGuests: 2,
+                status: 'available',
+                features: ['Street View', 'Double Bed', 'AC', 'WiFi', 'Work Area'],
+                description: 'Cozy room featuring traditional Ethiopian cultural elements',
+                imageUrl: 'https://images.unsplash.com/photo-1631049307264-da0ec9d70304?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80'
+            }
+        ];
+
+        // Admin credentials
+        const ADMIN_CREDENTIALS = {
+            username: 'admin',
+            password: 'kawaa2024'
+        };
+
+        // Admin Functions
+        function showAdminLogin() {
+            document.getElementById('admin-login-modal').classList.remove('hidden');
+            document.getElementById('admin-username').focus();
+        }
+
+        function hideAdminLogin() {
+            document.getElementById('admin-login-modal').classList.add('hidden');
+            document.getElementById('login-error').classList.add('hidden');
+            document.getElementById('admin-login-form').reset();
+        }
+
+        function handleAdminLogin(event) {
+            event.preventDefault();
+            
+            const username = document.getElementById('admin-username').value;
+            const password = document.getElementById('admin-password').value;
+            
+            if (username === ADMIN_CREDENTIALS.username && password === ADMIN_CREDENTIALS.password) {
+                isAdminLoggedIn = true;
+                hideAdminLogin();
+                showAdminPanel();
+            } else {
+                document.getElementById('login-error').classList.remove('hidden');
+                document.getElementById('admin-password').value = '';
+                document.getElementById('admin-password').focus();
+            }
+        }
+
+        function showAdminPanel() {
+            document.getElementById('admin-panel').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+            updateAdminDisplays();
+        }
+
+        function logoutAdmin() {
+            // Create inline confirmation instead of browser confirm
+            const logoutBtn = event.target.closest('button');
+            const originalContent = logoutBtn.innerHTML;
+            
+            // Show confirmation state
+            logoutBtn.innerHTML = `
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/>
+                </svg>
+                CONFIRM LOGOUT?
+            `;
+            logoutBtn.classList.add('bg-yellow-600', 'hover:bg-yellow-700');
+            logoutBtn.classList.remove('bg-red-600', 'hover:bg-red-700');
+            
+            // Add click handler for confirmation
+            const confirmLogout = () => {
+                isAdminLoggedIn = false;
+                document.getElementById('admin-panel').classList.add('hidden');
+                document.body.style.overflow = 'auto';
+                showAdminTab('bookings');
+                showMessage('Successfully logged out from admin panel', 'success');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            };
+            
+            // Add click handler for cancel (restore original)
+            const cancelLogout = () => {
+                logoutBtn.innerHTML = originalContent;
+                logoutBtn.classList.remove('bg-yellow-600', 'hover:bg-yellow-700');
+                logoutBtn.classList.add('bg-red-600', 'hover:bg-red-700');
+                logoutBtn.onclick = logoutAdmin;
+            };
+            
+            // Set new click handler
+            logoutBtn.onclick = confirmLogout;
+            
+            // Auto-cancel after 3 seconds if no action
+            setTimeout(() => {
+                if (logoutBtn.innerHTML.includes('CONFIRM LOGOUT?')) {
+                    cancelLogout();
+                }
+            }, 3000);
+        }
+
+        function showAdminTab(tabName) {
+            // Hide all tab contents
+            document.querySelectorAll('.admin-tab-content').forEach(content => {
+                content.classList.add('hidden');
+            });
+            
+            // Remove active class from all tabs
+            document.querySelectorAll('.admin-tab').forEach(tab => {
+                tab.classList.remove('active');
+                tab.classList.add('border-transparent', 'text-gray-500');
+                tab.classList.remove('border-red-500', 'text-red-600');
+            });
+            
+            // Show selected tab content
+            document.getElementById(`admin-${tabName}`).classList.remove('hidden');
+            
+            // Add active class to selected tab
+            const activeTab = document.getElementById(`tab-${tabName}`);
+            activeTab.classList.add('active');
+            activeTab.classList.remove('border-transparent', 'text-gray-500');
+            activeTab.classList.add('border-red-500', 'text-red-600');
+            
+            // Update content based on tab
+            if (tabName === 'bookings') {
+                updateBookingsList();
+            } else if (tabName === 'rooms') {
+                updateAdminRoomsList();
+            } else if (tabName === 'analytics') {
+                updateAnalytics();
+            }
+        }
+
+        async function loadSampleData() {
+            const loadBtn = event.target;
+            const originalText = loadBtn.textContent;
+            
+            // Show loading state
+            loadBtn.disabled = true;
+            loadBtn.textContent = 'Loading...';
+            
+            try {
+                // Save sample bookings to Data SDK
+                if (window.dataSdk && dataSdkInitialized) {
+                    for (const booking of sampleBookings) {
+                        const bookingData = { ...booking };
+                        delete bookingData.__backendId; // Remove backend ID for creation
+                        
+                        const result = await window.dataSdk.create(bookingData);
+                        if (!result.isOk) {
+                            console.error('Failed to save sample booking:', result.error);
+                        }
+                    }
+                    showMessage('Sample data loaded and saved successfully', 'success');
+                } else {
+                    // Fallback to local storage
+                    adminBookings = [...sampleBookings];
+                    updateAdminDisplays();
+                    showMessage('Sample data loaded locally', 'success');
+                }
+            } catch (error) {
+                console.error('Error loading sample data:', error);
+                showMessage('Error loading sample data', 'error');
+            } finally {
+                // Reset button state
+                loadBtn.disabled = false;
+                loadBtn.textContent = originalText;
+            }
+        }
+
+        function updateAdminDisplays() {
+            updateBookingsList();
+            updateAdminRoomsList();
+            updateAnalytics();
+            updateBookingTabCount();
+        }
+
+        function updateBookingsList() {
+            const container = document.getElementById('bookings-list');
+            if (!container) return;
+            
+            if (adminBookings.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-12 text-gray-500">
+                        <svg class="w-16 h-16 mx-auto mb-4 text-gray-300" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M9 2a1 1 0 000 2h2a1 1 0 100-2H9z"/>
+                            <path fill-rule="evenodd" d="M4 5a2 2 0 012-2h8a2 2 0 012 2v6a2 2 0 01-2 2H6a2 2 0 01-2-2V5zm3 3a1 1 0 000 2h.01a1 1 0 100-2H7zm3 0a1 1 0 000 2h3a1 1 0 100-2h-3zm-3 4a1 1 0 100 2h.01a1 1 0 100-2H7zm3 0a1 1 0 100 2h3a1 1 0 100-2h-3z" clip-rule="evenodd"/>
+                        </svg>
+                        <p class="text-lg font-medium">No bookings loaded</p>
+                        <p class="text-sm">Click "Load Sample Data" to see demo bookings</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = adminBookings.map(booking => `
+                <div class="bg-gray-50 rounded-xl p-6 border border-gray-200">
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <h3 class="text-lg font-bold text-gray-800">${booking.guest_name}</h3>
+                            <p class="text-gray-600">${booking.email}</p>
+                            <p class="text-gray-600">${booking.phone}</p>
+                        </div>
+                        <div class="text-right">
+                            <span class="inline-block px-3 py-1 rounded-full text-sm font-medium ${
+                                booking.status === 'confirmed' ? 'bg-green-100 text-green-800' :
+                                booking.status === 'cancelled' ? 'bg-red-100 text-red-800' :
+                                'bg-yellow-100 text-yellow-800'
+                            }">
+                                ${booking.status || 'pending'}
+                            </span>
+                        </div>
+                    </div>
+                    
+                    <div class="grid md:grid-cols-2 gap-4 mb-4">
+                        <div>
+                            <p class="text-sm text-gray-500">Room</p>
+                            <p class="font-medium">${booking.room_name}</p>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-500">Guests</p>
+                            <p class="font-medium">${booking.guests} guests</p>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-500">Check-in</p>
+                            <p class="font-medium">${new Date(booking.check_in).toLocaleDateString()}</p>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-500">Check-out</p>
+                            <p class="font-medium">${new Date(booking.check_out).toLocaleDateString()}</p>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <p class="text-sm text-gray-500">Total Price</p>
+                        <p class="text-2xl font-bold text-green-600">$${booking.total_price}</p>
+                    </div>
+                    
+                    <div class="flex gap-2">
+                        <button onclick="updateBookingStatus('${booking.__backendId}', 'confirmed')" 
+                                class="bg-green-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-green-700 transition-colors">
+                            Confirm
+                        </button>
+                        <button onclick="updateBookingStatus('${booking.__backendId}', 'cancelled')" 
+                                class="bg-red-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-red-700 transition-colors">
+                            Cancel
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function updateAdminRoomsList() {
+            const container = document.getElementById('admin-rooms-list');
+            if (!container) return;
+            
+            container.innerHTML = sampleRooms.map(room => `
+                <div class="bg-gray-50 rounded-xl p-6 border border-gray-200">
+                    <div class="flex justify-between items-start mb-4">
+                        <h3 class="text-lg font-bold text-gray-800">${room.name}</h3>
+                        <span class="px-3 py-1 rounded-full text-sm font-medium ${
+                            room.status === 'available' ? 'bg-green-100 text-green-800' : 
+                            room.status === 'occupied' ? 'bg-red-100 text-red-800' :
+                            'bg-yellow-100 text-yellow-800'
+                        }">
+                            ${room.status}
+                        </span>
+                    </div>
+                    
+                    ${room.imageUrl ? `
+                        <div class="mb-4">
+                            <img src="${room.imageUrl}" alt="${room.name}" 
+                                 class="w-full h-32 object-cover rounded-lg"
+                                 onerror="this.style.display='none';">
+                        </div>
+                    ` : ''}
+                    
+                    <p class="text-gray-600 mb-4">${room.description}</p>
+                    
+                    <div class="grid grid-cols-2 gap-4 mb-4">
+                        <div>
+                            <p class="text-sm text-gray-500">Price per night</p>
+                            <p class="text-xl font-bold text-green-600">$${room.price}</p>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-500">Max guests</p>
+                            <p class="font-medium">${room.maxGuests}</p>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <p class="text-sm text-gray-500">Features</p>
+                        <div class="flex flex-wrap gap-1 mt-1">
+                            ${room.features.map(feature => `<span class="bg-blue-100 text-blue-600 px-2 py-1 rounded text-xs">${feature}</span>`).join('')}
+                        </div>
+                    </div>
+                    
+                    <div class="flex gap-2">
+                        <button onclick="editRoom('${room.id}')" 
+                                class="bg-blue-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-blue-700 transition-colors flex items-center gap-1">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M13.586 3.586a2 2 0 112.828 2.828l-.793.793-2.828-2.828.793-.793zM11.379 5.793L3 14.172V17h2.828l8.38-8.379-2.83-2.828z"/>
+                            </svg>
+                            Edit
+                        </button>
+                        <button onclick="toggleRoomStatus('${room.id}')" 
+                                class="bg-orange-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-orange-700 transition-colors">
+                            ${room.status === 'available' ? 'Mark Occupied' : 'Mark Available'}
+                        </button>
+                        <button onclick="deleteRoom('${room.id}')" 
+                                class="bg-red-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-red-700 transition-colors flex items-center gap-1">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M9 2a1 1 0 00-.894.553L7.382 4H4a1 1 0 000 2v10a2 2 0 002 2h8a2 2 0 002-2V6a1 1 0 100-2h-3.382l-.724-1.447A1 1 0 0011 2H9zM7 8a1 1 0 012 0v6a1 1 0 11-2 0V8zm5-1a1 1 0 00-1 1v6a1 1 0 102 0V8a1 1 0 00-1-1z" clip-rule="evenodd"/>
+                            </svg>
+                            Delete
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function updateAnalytics() {
+            const totalBookings = adminBookings.length;
+            const totalRooms = sampleRooms.length;
+            const availableRooms = sampleRooms.filter(room => room.status === 'available').length;
+            const occupiedRooms = totalRooms - availableRooms;
+            
+            let totalRevenue = 0;
+            adminBookings.forEach(booking => {
+                const price = parseFloat(booking.total_price) || 0;
+                totalRevenue += price;
+            });
+            
+            const occupancyRate = totalRooms > 0 ? Math.round((occupiedRooms / totalRooms) * 100) : 0;
+
+            const updates = [
+                { id: 'total-bookings', value: totalBookings },
+                { id: 'available-rooms', value: availableRooms },
+                { id: 'total-revenue', value: `$${totalRevenue.toFixed(2)}` },
+                { id: 'occupancy-rate', value: `${occupancyRate}%` }
+            ];
+
+            updates.forEach(({ id, value }) => {
+                const element = document.getElementById(id);
+                if (element) {
+                    element.textContent = value;
+                }
+            });
+        }
+
+        function updateBookingTabCount() {
+            const bookingTab = document.getElementById('tab-bookings');
+            if (bookingTab) {
+                bookingTab.textContent = `Bookings (${adminBookings.length})`;
+            }
+        }
+
+        async function updateBookingStatus(bookingId, newStatus) {
+            const booking = adminBookings.find(b => b.__backendId === bookingId);
+            if (!booking) return;
+            
+            // Show loading state
+            const statusButtons = document.querySelectorAll(`button[onclick*="${bookingId}"]`);
+            statusButtons.forEach(btn => {
+                btn.disabled = true;
+                btn.textContent = 'Updating...';
+            });
+            
+            // Update booking status
+            booking.status = newStatus;
+            booking.updated_at = new Date().toISOString();
+            
+            // Save to Data SDK
+            if (window.dataSdk && dataSdkInitialized) {
+                try {
+                    const updateResult = await window.dataSdk.update(booking);
+                    if (updateResult.isOk) {
+                        showMessage(`Booking ${newStatus} successfully`, 'success');
+                    } else {
+                        console.error('Failed to update booking:', updateResult.error);
+                        showMessage('Status updated locally but may not sync', 'warning');
+                    }
+                } catch (error) {
+                    console.error('Error updating booking:', error);
+                    showMessage('Status updated locally but may not sync', 'warning');
+                }
+            } else {
+                // Local update only
+                updateBookingsList();
+                showMessage(`Booking ${newStatus} successfully`, 'success');
+            }
+        }
+
+        function toggleRoomStatus(roomId) {
+            const room = sampleRooms.find(r => r.id === roomId);
+            if (room) {
+                room.status = room.status === 'available' ? 'occupied' : 'available';
+                updateAdminRoomsList();
+                generateRoomCards();
+                updateAnalytics();
+                showMessage(`Room status updated to ${room.status}`, 'success');
+            }
+        }
+
+        function showAddRoomModal() {
+            document.getElementById('room-modal-title').textContent = 'Add New Room';
+            document.getElementById('room-submit-text').textContent = 'Add Room';
+            document.getElementById('room-form').reset();
+            document.getElementById('room-edit-id').value = '';
+            
+            // Uncheck all features
+            document.querySelectorAll('input[name="room-features"]').forEach(checkbox => {
+                checkbox.checked = false;
+            });
+            
+            document.getElementById('room-modal').classList.remove('hidden');
+        }
+
+        function hideRoomModal() {
+            document.getElementById('room-modal').classList.add('hidden');
+        }
+
+        function editRoom(roomId) {
+            const room = sampleRooms.find(r => r.id === roomId);
+            if (!room) return;
+            
+            document.getElementById('room-modal-title').textContent = 'Edit Room';
+            document.getElementById('room-submit-text').textContent = 'Update Room';
+            
+            // Populate form fields
+            document.getElementById('room-edit-id').value = room.id;
+            document.getElementById('room-name').value = room.name;
+            document.getElementById('room-price').value = room.price;
+            document.getElementById('room-max-guests').value = room.maxGuests;
+            document.getElementById('room-status').value = room.status;
+            document.getElementById('room-image').value = room.imageUrl || '';
+            document.getElementById('room-description').value = room.description;
+            
+            // Set features checkboxes
+            document.querySelectorAll('input[name="room-features"]').forEach(checkbox => {
+                checkbox.checked = room.features.includes(checkbox.value);
+            });
+            
+            document.getElementById('room-modal').classList.remove('hidden');
+        }
+
+        function deleteRoom(roomId) {
+            const room = sampleRooms.find(r => r.id === roomId);
+            if (!room) return;
+            
+            // Create inline confirmation
+            const roomCard = event.target.closest('.bg-gray-50');
+            const originalContent = roomCard.innerHTML;
+            
+            roomCard.innerHTML = `
+                <div class="p-6 text-center">
+                    <div class="mb-4">
+                        <svg class="w-12 h-12 mx-auto text-red-500" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-bold text-gray-800 mb-2">Delete "${room.name}"?</h3>
+                    <p class="text-gray-600 mb-6">This action cannot be undone. The room will be permanently removed.</p>
+                    <div class="flex gap-3 justify-center">
+                        <button onclick="confirmDeleteRoom('${roomId}')" 
+                                class="bg-red-600 text-white px-6 py-2 rounded-lg font-medium hover:bg-red-700 transition-colors">
+                            Yes, Delete
+                        </button>
+                        <button onclick="cancelDeleteRoom(this, \`${originalContent.replace(/`/g, '\\`').replace(/\$/g, '\\$')}\`)" 
+                                class="bg-gray-300 text-gray-700 px-6 py-2 rounded-lg font-medium hover:bg-gray-400 transition-colors">
+                            Cancel
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function confirmDeleteRoom(roomId) {
+            const roomIndex = sampleRooms.findIndex(r => r.id === roomId);
+            if (roomIndex !== -1) {
+                const roomName = sampleRooms[roomIndex].name;
+                sampleRooms.splice(roomIndex, 1);
+                updateAdminRoomsList();
+                generateRoomCards();
+                updateAnalytics();
+                showMessage(`Room "${roomName}" deleted successfully`, 'success');
+            }
+        }
+
+        function cancelDeleteRoom(button, originalContent) {
+            const roomCard = button.closest('.bg-gray-50');
+            roomCard.innerHTML = originalContent;
+        }
+
+        function handleRoomSubmission(event) {
+            event.preventDefault();
+            
+            const editId = document.getElementById('room-edit-id').value;
+            const isEditing = !!editId;
+            
+            // Collect form data
+            const roomData = {
+                id: editId || `room-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`,
+                name: document.getElementById('room-name').value.trim(),
+                price: parseInt(document.getElementById('room-price').value),
+                maxGuests: parseInt(document.getElementById('room-max-guests').value),
+                status: document.getElementById('room-status').value,
+                imageUrl: document.getElementById('room-image').value.trim() || null,
+                description: document.getElementById('room-description').value.trim(),
+                features: Array.from(document.querySelectorAll('input[name="room-features"]:checked')).map(cb => cb.value)
+            };
+            
+            // Validate required fields
+            if (!roomData.name || !roomData.description || roomData.features.length === 0) {
+                showMessage('Please fill in all required fields and select at least one feature', 'error');
+                return;
+            }
+            
+            if (isEditing) {
+                // Update existing room
+                const roomIndex = sampleRooms.findIndex(r => r.id === editId);
+                if (roomIndex !== -1) {
+                    sampleRooms[roomIndex] = roomData;
+                    showMessage(`Room "${roomData.name}" updated successfully`, 'success');
+                }
+            } else {
+                // Add new room
+                sampleRooms.push(roomData);
+                showMessage(`Room "${roomData.name}" added successfully`, 'success');
+            }
+            
+            // Update displays
+            updateAdminRoomsList();
+            generateRoomCards();
+            updateAnalytics();
+            hideRoomModal();
+        }
+
+        // Navigation Functions
+        function toggleMobileMenu() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            if (mobileMenu) {
+                mobileMenu.classList.toggle('hidden');
+            }
+        }
+
+        function scrollToSection(sectionId) {
+            const target = document.getElementById(sectionId);
+            if (target) {
+                const headerHeight = 100; // Account for fixed header with padding
+                const targetPosition = target.offsetTop - headerHeight;
+                
+                window.scrollTo({
+                    top: Math.max(0, targetPosition),
+                    behavior: 'smooth'
+                });
+                
+                // Close mobile menu if open
+                const mobileMenu = document.getElementById('mobile-menu');
+                if (mobileMenu && !mobileMenu.classList.contains('hidden')) {
+                    mobileMenu.classList.add('hidden');
+                }
+            }
+        }
+
+        function initializeNavigation() {
+            // Handle all navigation links that start with #
+            document.addEventListener('click', function(e) {
+                const target = e.target.closest('a[href^="#"]');
+                if (target) {
+                    e.preventDefault();
+                    const href = target.getAttribute('href');
+                    if (href && href.length > 1) {
+                        const sectionId = href.substring(1); // Remove the #
+                        scrollToSection(sectionId);
+                    }
+                }
+            });
+
+            // Handle mobile menu toggle button
+            const mobileMenuButton = document.getElementById('mobile-menu-btn');
+            if (mobileMenuButton) {
+                mobileMenuButton.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    toggleMobileMenu();
+                });
+            }
+        }
+
+        // Booking Functions
+        function updateTotalPrice() {
+            const checkinDate = document.getElementById('check-in').value;
+            const checkoutDate = document.getElementById('check-out').value;
+            const roomSelect = document.getElementById('room-select');
+            const totalPriceEl = document.getElementById('total-price');
+
+            if (checkinDate && checkoutDate && roomSelect.value) {
+                const checkin = new Date(checkinDate);
+                const checkout = new Date(checkoutDate);
+                const nights = Math.ceil((checkout - checkin) / (1000 * 60 * 60 * 24));
+                
+                const selectedOption = roomSelect.options[roomSelect.selectedIndex];
+                const roomPrice = parseInt(selectedOption.dataset.price) || 0;
+                
+                if (nights > 0) {
+                    const total = nights * roomPrice;
+                    totalPriceEl.textContent = `$${total}`;
+                } else {
+                    totalPriceEl.textContent = '$0';
+                }
+            } else {
+                totalPriceEl.textContent = '$0';
+            }
+        }
+
+        async function handleBookingSubmission(event) {
+            event.preventDefault();
+            
+            const submitBtn = document.getElementById('submit-btn');
+            const submitText = document.getElementById('submit-text');
+            const loadingSpinner = document.getElementById('loading-spinner');
+            
+            // Show loading state
+            submitBtn.disabled = true;
+            submitText.textContent = 'Saving...';
+            loadingSpinner.style.display = 'inline-block';
+
+            // Collect form data
+            const guestName = document.getElementById('guest-name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const roomSelect = document.getElementById('room-select');
+            const roomId = roomSelect.value;
+            const checkIn = document.getElementById('check-in').value;
+            const checkOut = document.getElementById('check-out').value;
+            const guests = document.getElementById('guests').value;
+            const specialRequests = document.getElementById('special-requests').value.trim();
+            
+            // Validate required fields
+            const validationErrors = [];
+            if (!guestName) validationErrors.push('Guest name is required');
+            if (!email) validationErrors.push('Email address is required');
+            if (!phone) validationErrors.push('Phone number is required');
+            if (!roomId) validationErrors.push('Room selection is required');
+            if (!checkIn) validationErrors.push('Check-in date is required');
+            if (!checkOut) validationErrors.push('Check-out date is required');
+            if (!guests) validationErrors.push('Number of guests is required');
+            
+            if (validationErrors.length > 0) {
+                showMessage(validationErrors[0], 'error');
+                resetButtonState();
+                return;
+            }
+            
+            // Validate dates
+            const checkinDate = new Date(checkIn);
+            const checkoutDate = new Date(checkOut);
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+            
+            if (checkinDate < today) {
+                showMessage('Check-in date cannot be in the past', 'error');
+                resetButtonState();
+                return;
+            }
+            
+            if (checkoutDate <= checkinDate) {
+                showMessage('Check-out date must be after check-in date', 'error');
+                resetButtonState();
+                return;
+            }
+            
+            // Get room details
+            const selectedOption = roomSelect.options[roomSelect.selectedIndex];
+            const roomName = selectedOption.textContent.split(' - ')[0].trim();
+            const roomPrice = parseInt(selectedOption.dataset.price) || 0;
+            
+            // Calculate total price
+            const nights = Math.ceil((checkoutDate - checkinDate) / (1000 * 60 * 60 * 24));
+            const totalPrice = nights * roomPrice;
+            
+            const bookingData = {
+                type: 'booking',
+                booking_id: `booking-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`,
+                guest_name: guestName,
+                email: email.toLowerCase(),
+                phone: phone,
+                room_id: roomId,
+                room_name: roomName,
+                check_in: checkIn,
+                check_out: checkOut,
+                guests: parseInt(guests),
+                special_requests: specialRequests,
+                total_price: totalPrice.toString(),
+                nights: nights,
+                room_price_per_night: roomPrice,
+                booking_date: new Date().toISOString(),
+                status: 'pending'
+            };
+
+            // Create WhatsApp message
+            const whatsappMessage = createWhatsAppBookingMessage(bookingData);
+            
+            // Create WhatsApp URL
+            const baseWhatsAppUrl = 'https://wa.me/256754143003';
+            const encodedMessage = encodeURIComponent(whatsappMessage);
+            const whatsappUrl = `${baseWhatsAppUrl}?text=${encodedMessage}`;
+            
+            // Open WhatsApp
+            try {
+                const whatsappWindow = window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+                
+                if (!whatsappWindow) {
+                    const tempLink = document.createElement('a');
+                    tempLink.href = whatsappUrl;
+                    tempLink.target = '_blank';
+                    tempLink.rel = 'noopener noreferrer';
+                    tempLink.click();
+                }
+                
+            } catch (error) {
+                console.error('Error opening WhatsApp:', error);
+            }
+            
+            // Save to Data SDK
+            if (window.dataSdk && dataSdkInitialized) {
+                try {
+                    const saveResult = await window.dataSdk.create(bookingData);
+                    if (!saveResult.isOk) {
+                        console.error('Failed to save booking:', saveResult.error);
+                        showMessage('Booking saved locally but may not sync. Please contact us directly.', 'warning');
+                    }
+                } catch (error) {
+                    console.error('Error saving booking:', error);
+                    showMessage('Booking saved locally but may not sync. Please contact us directly.', 'warning');
+                }
+            } else {
+                // Fallback: Add to local array for demo
+                bookingData.__backendId = bookingData.booking_id;
+                adminBookings.push(bookingData);
+            }
+            
+            // Show success message
+            document.getElementById('success-message').style.display = 'block';
+            document.getElementById('booking-form').style.display = 'none';
+            
+            // Scroll to success message
+            setTimeout(() => {
+                document.getElementById('success-message').scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'center'
+                });
+            }, 100);
+            
+            resetButtonState();
+            
+            function resetButtonState() {
+                submitBtn.disabled = false;
+                const t = translations[currentLanguage];
+                submitText.textContent = t.saveBookingRequest;
+                loadingSpinner.style.display = 'none';
+            }
+        }
+
+        function createWhatsAppBookingMessage(bookingData) {
+            const checkInDate = new Date(bookingData.check_in).toLocaleDateString('en-US', {
+                weekday: 'long',
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+            });
+            
+            const checkOutDate = new Date(bookingData.check_out).toLocaleDateString('en-US', {
+                weekday: 'long',
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+            });
+
+            const nights = Math.ceil((new Date(bookingData.check_out) - new Date(bookingData.check_in)) / (1000 * 60 * 60 * 24));
+
+            let message = `🏨 *NEW BOOKING REQUEST - KAWAA GUESTHOUSE*\n\n`;
+            message += `📋 *Booking ID:* ${bookingData.booking_id}\n`;
+            message += `👤 *Guest Name:* ${bookingData.guest_name}\n`;
+            message += `📧 *Email:* ${bookingData.email}\n`;
+            message += `📱 *Phone:* ${bookingData.phone}\n\n`;
+            
+            message += `🏠 *ACCOMMODATION DETAILS*\n`;
+            message += `🛏️ *Room:* ${bookingData.room_name}\n`;
+            message += `👥 *Guests:* ${bookingData.guests} ${bookingData.guests === '1' ? 'person' : 'people'}\n`;
+            message += `📅 *Check-in:* ${checkInDate}\n`;
+            message += `📅 *Check-out:* ${checkOutDate}\n`;
+            message += `🌙 *Duration:* ${nights} ${nights === 1 ? 'night' : 'nights'}\n\n`;
+            
+            message += `💰 *TOTAL AMOUNT:* $${bookingData.total_price}\n\n`;
+            
+            if (bookingData.special_requests && bookingData.special_requests.trim()) {
+                message += `📝 *Special Requests:*\n${bookingData.special_requests}\n\n`;
+            }
+            
+            message += `⏰ *Booking Time:* ${new Date(bookingData.booking_date).toLocaleString()}\n\n`;
+            message += `✅ Please confirm this booking and provide payment instructions.\n\n`;
+            message += `Thank you for choosing Kawaa Guesthouse! 🙏`;
+
+            return message;
+        }
+
+        function showMessage(message, type = 'info') {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `fixed top-20 right-4 z-50 p-4 rounded-lg shadow-lg ${
+                type === 'error' ? 'bg-red-500 text-white' : 
+                type === 'success' ? 'bg-green-500 text-white' : 
+                'bg-blue-500 text-white'
+            }`;
+            messageDiv.textContent = message;
+            document.body.appendChild(messageDiv);
+            
+            setTimeout(() => messageDiv.remove(), 5000);
+        }
+
+        // Room generation
+        function generateRoomCards() {
+            const roomsContainer = document.getElementById('rooms-container');
+            const roomSelect = document.getElementById('room-select');
+            
+            if (!roomsContainer || !roomSelect) return;
+            
+            const t = translations[currentLanguage];
+            
+            // Generate room cards
+            roomsContainer.innerHTML = sampleRooms.map(room => `
+                <div class="room-card rounded-3xl overflow-hidden">
+                    <div class="room-image">
+                        <img src="${room.imageUrl}" alt="${room.name}" 
+                             onerror="this.style.display='none'; this.parentElement.style.background='linear-gradient(135deg, #FF6B35 0%, #F7931E 30%, #FFD23F 60%, #06FFA5 100%)';">
+                    </div>
+                    <div class="room-content">
+                        <div class="flex justify-between items-start mb-4">
+                            <h3 class="text-2xl font-bold text-gray-800">${room.name}</h3>
+                            <span class="px-3 py-1 rounded-full text-sm font-medium ${
+                                room.status === 'available' ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'
+                            }">
+                                ${room.status}
+                            </span>
+                        </div>
+                        
+                        <p class="text-gray-600 mb-6 leading-relaxed">${room.description}</p>
+                        
+                        <div class="mb-6">
+                            <h4 class="font-bold text-gray-800 mb-3">${t.features}</h4>
+                            <div class="flex flex-wrap gap-2">
+                                ${room.features.map(feature => `
+                                    <span class="bg-orange-100 text-orange-600 px-3 py-1 rounded-full text-sm font-medium">${feature}</span>
+                                `).join('')}
+                            </div>
+                        </div>
+                        
+                        <div class="flex justify-between items-center mb-6">
+                            <div>
+                                <span class="text-3xl font-bold bg-gradient-to-r from-orange-600 to-yellow-600 bg-clip-text text-transparent">$${room.price}</span>
+                                <span class="text-gray-500 text-lg">/night</span>
+                            </div>
+                            <div class="text-right">
+                                <span class="text-sm text-gray-500">${t.maxGuests}</span>
+                                <div class="text-lg font-bold text-gray-800">${room.maxGuests}</div>
+                            </div>
+                        </div>
+                        
+                        <button onclick="bookRoom('${room.id}', '${room.name}', ${room.price})" 
+                                class="w-full bg-gradient-to-r from-orange-600 to-yellow-600 text-white py-4 px-6 rounded-2xl font-bold text-lg hover:from-orange-700 hover:to-yellow-700 transition-all duration-300 shadow-lg hover:shadow-xl transform hover:scale-105 ${
+                                    room.status !== 'available' ? 'opacity-50 cursor-not-allowed' : ''
+                                }" 
+                                ${room.status !== 'available' ? 'disabled' : ''}>
+                            ${room.status === 'available' ? t.bookNow : t.notAvailable}
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+            
+            // Populate room select dropdown
+            roomSelect.innerHTML = `<option value="">${t.chooseRoom}</option>` + 
+                sampleRooms.filter(room => room.status === 'available').map(room => 
+                    `<option value="${room.id}" data-price="${room.price}">${room.name} - $${room.price}/night</option>`
+                ).join('');
+        }
+
+        function bookRoom(roomId, roomName, roomPrice) {
+            if (sampleRooms.find(r => r.id === roomId)?.status !== 'available') {
+                showMessage('This room is not available for booking', 'error');
+                return;
+            }
+            
+            document.getElementById('booking').scrollIntoView({
+                behavior: 'smooth',
+                block: 'start'
+            });
+            
+            setTimeout(() => {
+                const roomSelect = document.getElementById('room-select');
+                if (roomSelect) {
+                    roomSelect.value = roomId;
+                    updateTotalPrice();
+                }
+            }, 500);
+        }
+
+        // Data SDK Handler
+        const dataHandler = {
+            onDataChanged(data) {
+                // Filter bookings from all data
+                adminBookings = data.filter(item => item.type === 'booking');
+                
+                // Update admin displays if logged in
+                if (isAdminLoggedIn) {
+                    updateAdminDisplays();
+                }
+            }
+        };
+
+        // Initialize Data SDK
+        async function initializeDataSdk() {
+            if (!window.dataSdk || dataSdkInitialized) return;
+            
+            try {
+                const result = await window.dataSdk.init(dataHandler);
+                if (result.isOk) {
+                    dataSdkInitialized = true;
+                    console.log('Data SDK initialized successfully');
+                } else {
+                    console.error('Failed to initialize Data SDK:', result.error);
+                }
+            } catch (error) {
+                console.error('Error initializing Data SDK:', error);
+            }
+        }
+
+        // Initialize everything when page loads
+        document.addEventListener('DOMContentLoaded', async function() {
+            initializeNavigation();
+            generateRoomCards();
+            
+            // Initialize Data SDK
+            await initializeDataSdk();
+            
+            // Set minimum date for booking inputs
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('check-in').setAttribute('min', today);
+            document.getElementById('check-out').setAttribute('min', today);
+        });
+    </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9940cd0d92b88a44',t:'MTc2MTM4NTczNS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
